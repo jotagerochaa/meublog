@@ -1,137 +1,623 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="pt-BR">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>João Gabriel | Portifólio</title>
-    <!-- Google Fonts (Corrigido para carregar a fonte Poppins) -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="dark" />
+<meta name="description" content="Portfólio de João Gabriel — suporte técnico N2 e desenvolvimento de sistemas em Marechal Cândido Rondon-PR." />
+<link rel="icon" href="data:," />
+<title>João Gabriel | Portfólio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0a0e13;
+    --bg-2:#0e141c;
+    --panel:#111922;
+    --panel-2:#141e2a;
+    --line:#22303f;
+    --line-soft:#1a2634;
+    --text:#eef3f8;
+    --muted:#a7b6c6;
+    --faint:#7d8fa3;
+    --accent:#2dd4bf;
+    --accent-ink:#06231f;
+    --accent-2:#7dd3fc;
+    --radius:18px;
+    --max:1120px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;
+    background:
+      radial-gradient(900px 480px at 85% -10%, rgba(45,212,191,.10), transparent 60%),
+      radial-gradient(700px 420px at -10% 30%, rgba(125,211,252,.07), transparent 60%),
+      var(--bg);
+    color:var(--text);
+    font-family:"Manrope",system-ui,-apple-system,"Segoe UI",sans-serif;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+    padding-bottom:max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px));
+  }
+  a{color:inherit}
+  ::selection{background:rgba(45,212,191,.35)}
 
-    <!-- Ícones (CDN oficial do Font Awesome para ativar os ícones das redes e botões) -->
-    <!-- <link rel="stylesheet" href="https://cloudflare.com"> -->
-    <link rel="stylesheet" href="style.css">
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
+
+  /* ---------- nav ---------- */
+  header.nav{
+    position:sticky;top:0;z-index:20;
+    background:rgba(10,14,19,.82);
+    backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+    border-bottom:1px solid var(--line-soft);
+  }
+  .nav-inner{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:64px}
+  .brand{display:flex;align-items:center;gap:12px;text-decoration:none;font-weight:800;letter-spacing:-.01em;padding:8px 0}
+  .brand .mark{
+    width:38px;height:38px;border-radius:11px;flex:none;
+    display:grid;place-items:center;
+    background:var(--accent);color:var(--accent-ink);
+    font-family:"JetBrains Mono",monospace;font-weight:600;font-size:15px;
+  }
+  .brand small{display:block;font-weight:600;color:var(--faint);font-size:12px;letter-spacing:.02em}
+  nav.links{display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end}
+  nav.links a{
+    text-decoration:none;color:var(--muted);font-weight:600;font-size:14.5px;
+    padding:10px 13px;border-radius:10px;min-height:44px;display:inline-flex;align-items:center;
+  }
+  nav.links a:hover{color:var(--text);background:var(--panel)}
+  @media (max-width:760px){
+    .brand small{display:none}
+    .brand{white-space:nowrap}
+    nav.links{flex-wrap:nowrap}
+    nav.links a{padding:10px 9px;font-size:14px;white-space:nowrap}
+    nav.links a.hide-sm{display:none}
+  }
+  @media (max-width:480px){
+    .brand > span:last-child{display:none}
+    nav.links a{padding:10px 10px}
+  }
+
+  /* ---------- hero ---------- */
+  .hero{padding:76px 0 64px}
+  .hero-grid{display:grid;grid-template-columns:1.25fr .85fr;gap:48px;align-items:center}
+  .eyebrow{
+    font-family:"JetBrains Mono",monospace;font-size:13px;color:var(--accent);
+    display:inline-flex;align-items:center;gap:10px;margin:0 0 20px;
+  }
+  .eyebrow::before{content:"";width:26px;height:1px;background:var(--accent)}
+  h1{
+    font-size:clamp(44px,7vw,76px);line-height:1.02;letter-spacing:-.035em;
+    margin:0 0 18px;font-weight:800;
+  }
+  h1 .dot{color:var(--accent)}
+  .subtitle{font-size:clamp(18px,2.6vw,23px);font-weight:700;color:var(--text);margin:0 0 14px;letter-spacing:-.01em}
+  .subtitle span{color:var(--faint);font-weight:600}
+  .lead{color:var(--muted);font-size:17.5px;max-width:56ch;margin:0 0 32px}
+  .lead strong{color:var(--text);font-weight:700}
+  .cta{display:flex;gap:12px;flex-wrap:wrap}
+  .btn{
+    display:inline-flex;align-items:center;gap:10px;min-height:52px;
+    padding:13px 22px;border-radius:14px;text-decoration:none;font-weight:800;font-size:15.5px;
+    border:1px solid transparent;transition:transform .15s ease, background .15s ease, border-color .15s ease;
+  }
+  .btn svg{width:20px;height:20px;flex:none}
+  .btn-primary{background:var(--accent);color:var(--accent-ink)}
+  .btn-primary:hover{background:#5eead4}
+  .btn-ghost{background:transparent;color:var(--text);border-color:var(--line)}
+  .btn-ghost:hover{border-color:var(--faint);background:var(--panel)}
+  .btn:active{transform:translateY(1px)}
+
+  .hero-card{
+    background:linear-gradient(180deg,var(--panel-2),var(--panel));
+    border:1px solid var(--line);border-radius:22px;padding:26px;
+  }
+  .hero-card h2{
+    font-family:"JetBrains Mono",monospace;font-size:12.5px;font-weight:600;
+    letter-spacing:.14em;text-transform:uppercase;color:var(--faint);margin:0 0 18px;
+  }
+  .fact{display:flex;gap:14px;padding:14px 0;border-top:1px solid var(--line-soft)}
+  .fact:first-of-type{border-top:none;padding-top:2px}
+  .fact .ico{
+    width:40px;height:40px;border-radius:12px;flex:none;display:grid;place-items:center;
+    background:rgba(45,212,191,.10);color:var(--accent);
+  }
+  .fact .ico svg{width:20px;height:20px}
+  .fact b{display:block;font-size:15px;line-height:1.35}
+  .fact span{color:var(--muted);font-size:14px;line-height:1.45;display:block}
+  .frentes{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:18px}
+  .frente{border:1px solid var(--line-soft);border-radius:14px;padding:14px;background:rgba(255,255,255,.015)}
+  .frente b{display:block;font-size:14.5px;margin-bottom:3px}
+  .frente span{color:var(--muted);font-size:13px;line-height:1.45;display:block}
+  .frente .tag{font-family:"JetBrains Mono",monospace;font-size:11px;color:var(--accent);letter-spacing:.1em;text-transform:uppercase;display:block;margin-bottom:8px}
+  .frente.dev .tag{color:var(--accent-2)}
+
+  @media (max-width:900px){
+    .hero{padding:52px 0 48px}
+    .hero-grid{grid-template-columns:1fr;gap:36px}
+  }
+
+  /* ---------- sections ---------- */
+  section{padding:64px 0;scroll-margin-top:72px}
+  section + section{border-top:1px solid var(--line-soft)}
+  .sec-head{margin-bottom:36px;max-width:70ch}
+  .sec-head .kicker{
+    font-family:"JetBrains Mono",monospace;font-size:12.5px;color:var(--accent);
+    letter-spacing:.14em;text-transform:uppercase;margin:0 0 12px;
+  }
+  .sec-head h2{font-size:clamp(30px,4.4vw,42px);letter-spacing:-.03em;line-height:1.12;margin:0 0 12px;font-weight:800}
+  .sec-head p{color:var(--muted);margin:0;font-size:16.5px}
+
+  .about-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:44px;align-items:start}
+  .about-grid p{color:var(--muted);font-size:17px;margin:0 0 18px}
+  .about-grid p strong{color:var(--text)}
+  .about-grid p:last-child{margin-bottom:0}
+  .day-list{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+  .day-list li{
+    display:flex;gap:14px;align-items:flex-start;
+    background:var(--panel);border:1px solid var(--line-soft);border-radius:16px;padding:16px 18px;
+  }
+  .day-list .ico{width:38px;height:38px;border-radius:11px;flex:none;display:grid;place-items:center;background:rgba(125,211,252,.10);color:var(--accent-2)}
+  .day-list .ico svg{width:19px;height:19px}
+  .day-list b{display:block;font-size:15px;line-height:1.35}
+  .day-list span{color:var(--muted);font-size:14px;line-height:1.5;display:block}
+  @media (max-width:900px){.about-grid{grid-template-columns:1fr;gap:30px}}
+
+  /* ---------- timeline ---------- */
+  .timeline{position:relative;margin:0;padding:0;list-style:none}
+  .timeline::before{
+    content:"";position:absolute;left:9px;top:10px;bottom:10px;width:2px;
+    background:linear-gradient(180deg,var(--accent),var(--line));
+    border-radius:2px;
+  }
+  .timeline li{position:relative;padding:0 0 34px 44px}
+  .timeline li:last-child{padding-bottom:4px}
+  .timeline .node{
+    position:absolute;left:0;top:5px;width:20px;height:20px;border-radius:50%;
+    background:var(--bg);border:2px solid var(--faint);
+  }
+  .timeline li.now .node{border-color:var(--accent);background:var(--accent);box-shadow:0 0 0 5px rgba(45,212,191,.16)}
+  .when{font-family:"JetBrains Mono",monospace;font-size:13px;color:var(--accent);margin:0 0 6px}
+  .timeline li:not(.now) .when{color:var(--faint)}
+  .timeline h3{margin:0 0 4px;font-size:20px;letter-spacing:-.015em;line-height:1.3}
+  .timeline .where{color:var(--muted);font-weight:700;font-size:15px;margin:0 0 8px}
+  .timeline .desc{color:var(--muted);margin:0;max-width:68ch;font-size:15.5px}
+  .badge-now{
+    display:inline-block;vertical-align:2px;margin-left:10px;
+    font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:.08em;text-transform:uppercase;
+    color:var(--accent-ink);background:var(--accent);border-radius:999px;padding:3px 10px;font-weight:600;
+  }
+
+  /* ---------- formação ---------- */
+  .edu-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  .edu{
+    background:var(--panel);border:1px solid var(--line-soft);border-radius:var(--radius);padding:26px;
+  }
+  .edu .status{
+    font-family:"JetBrains Mono",monospace;font-size:12px;letter-spacing:.1em;text-transform:uppercase;
+    display:inline-flex;align-items:center;gap:8px;margin-bottom:16px;color:var(--accent);
+  }
+  .edu .status::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--accent)}
+  .edu.next .status{color:var(--accent-2)}
+  .edu.next .status::before{background:var(--accent-2)}
+  .edu h3{margin:0 0 8px;font-size:21px;letter-spacing:-.02em;line-height:1.3}
+  .edu p{margin:0;color:var(--muted);font-size:15.5px}
+  @media (max-width:760px){.edu-grid{grid-template-columns:1fr}}
+
+  /* ---------- tecnologias ---------- */
+  .tech-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  .tech-group{background:var(--panel);border:1px solid var(--line-soft);border-radius:var(--radius);padding:26px}
+  .tech-group h3{margin:0 0 6px;font-size:18px;letter-spacing:-.01em;display:flex;align-items:center;gap:10px}
+  .tech-group h3 .ico{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;background:rgba(45,212,191,.10);color:var(--accent);flex:none}
+  .tech-group.dev h3 .ico{background:rgba(125,211,252,.10);color:var(--accent-2)}
+  .tech-group h3 .ico svg{width:18px;height:18px}
+  .tech-group > p{margin:0 0 18px;color:var(--muted);font-size:14.5px}
+  .chips{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:9px}
+  .chips li{
+    font-family:"JetBrains Mono",monospace;font-size:13.5px;font-weight:500;
+    border:1px solid var(--line);border-radius:999px;padding:8px 15px;color:var(--text);
+    background:var(--bg-2);
+  }
+  @media (max-width:760px){.tech-grid{grid-template-columns:1fr}}
+
+  /* ---------- projetos ---------- */
+  .proj-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  .proj{
+    display:flex;flex-direction:column;
+    background:linear-gradient(180deg,var(--panel-2),var(--panel));
+    border:1px solid var(--line-soft);border-radius:var(--radius);padding:28px;
+    transition:border-color .15s ease;
+  }
+  .proj:hover{border-color:var(--line)}
+  .proj .top{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;margin-bottom:16px}
+  .proj .ico{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;background:rgba(45,212,191,.10);color:var(--accent)}
+  .proj .ico svg{width:24px;height:24px}
+  .proj .kind{font-family:"JetBrains Mono",monospace;font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--faint);padding-top:6px;text-align:right}
+  .proj h3{margin:0 0 10px;font-size:22px;letter-spacing:-.02em}
+  .proj p{margin:0 0 20px;color:var(--muted);font-size:15.5px;flex:1}
+  .proj .stack{list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin:0 0 22px;padding:0}
+  .proj .stack li{font-family:"JetBrains Mono",monospace;font-size:12px;color:var(--muted);border:1px solid var(--line-soft);border-radius:999px;padding:5px 11px}
+  .proj a.repo{
+    display:inline-flex;align-items:center;gap:9px;min-height:48px;align-self:flex-start;
+    padding:11px 18px;border-radius:12px;text-decoration:none;font-weight:800;font-size:15px;
+    border:1px solid var(--line);color:var(--text);
+  }
+  .proj a.repo svg{width:18px;height:18px}
+  .proj a.repo:hover{border-color:var(--accent);color:var(--accent)}
+  @media (max-width:760px){.proj-grid{grid-template-columns:1fr}}
+
+  /* ---------- contato / footer ---------- */
+  .contact{
+    background:linear-gradient(180deg,var(--panel-2),var(--panel));
+    border:1px solid var(--line);border-radius:24px;padding:44px 36px;text-align:center;
+  }
+  .contact h2{font-size:clamp(28px,4vw,38px);letter-spacing:-.03em;margin:0 0 12px;font-weight:800}
+  .contact p{color:var(--muted);margin:0 auto 28px;max-width:52ch;font-size:16.5px}
+  .contact .cta{justify-content:center}
+  @media (max-width:560px){
+    .contact{padding:34px 22px}
+    .contact .btn{width:100%;justify-content:center}
+    .hero .btn{flex:1;justify-content:center}
+  }
+  footer{padding:36px 0 44px;border-top:1px solid var(--line-soft)}
+  .foot{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+  .foot p{margin:0;color:var(--faint);font-size:14px}
+  .foot .social{display:flex;gap:8px}
+  .foot .social a{
+    width:44px;height:44px;border-radius:12px;display:grid;place-items:center;
+    border:1px solid var(--line-soft);color:var(--muted);text-decoration:none;
+  }
+  .foot .social a:hover{color:var(--accent);border-color:var(--line)}
+  .foot .social svg{width:19px;height:19px}
+
+  .reveal{opacity:1;transform:none}
+  .reveal.in{opacity:1;transform:none}
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    .reveal{opacity:1;transform:none;transition:none}
+    .btn{transition:none}
+  }
+  a:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:8px}
+</style>
 </head>
-
 <body>
 
-    <!-- CABEÇALHO -->
-    <header class="header">
-        <a href="#" class="logo">Portfólio<span>.</span></a>
-        <nav class="navbar">
-            <a href="index.html" class="active">Início</a>
-            <a href="#sobre">Sobre</a>
-            <a href="#projetos">Projetos</a>
-            <a href="ia.html">IA</a>
-            <a href="#contato">Contato</a>
-        </nav>
-    </header>
+<header class="nav">
+  <div class="wrap nav-inner">
+    <a class="brand" href="#inicio" aria-label="João Gabriel — início">
+      <span class="mark" aria-hidden="true">JG</span>
+      <span>João Gabriel<small>Marechal Cândido Rondon · PR</small></span>
+    </a>
+    <nav class="links" aria-label="Seções do portfólio">
+      <a href="#sobre">Sobre</a>
+      <a href="#trajetoria" class="hide-sm">Trajetória</a>
+      <a href="#tecnologias" class="hide-sm">Tecnologias</a>
+      <a href="#projetos">Projetos</a>
+      <a href="#contato">Contato</a>
+    </nav>
+  </div>
+</header>
 
-    <!-- SEÇÃO HOME -->
-    <section class="home" id="home">
-        <div class="home-content">
-            <h3>Olá, eu sou</h3>
-            <h1>João Gabriel</h1>
-            <h3>E eu sou <span class="text-blue">Desenvolvedor Web</span></h3>
-            <p>Seja bem-vindo ao meu portfólio. Aqui você encontrará os principais projetos que desenvolvi, minhas
-                habilidades técnicas e os meios para entrar em contato comigo.</p>
+<main id="inicio">
 
-            <!-- Links Rápidos / Redes Sociais -->
-            <div class="social-media">
-                <a href="https://github.com" target="_blank" rel="noopener"><i class="fab fa-github"></i> GitHub</a>
-                <a href="https://linkedin.com" target="_blank" rel="noopener"><i class="fab fa-linkedin"></i>
-                    LinkedIn</a>
-            </div>
-
-            <a href="#contato" class="btn">Contate-me</a>
+  <!-- HERO -->
+  <div class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <p class="eyebrow">Olá, eu sou</p>
+        <h1>João Gabriel<span class="dot">.</span></h1>
+        <p class="subtitle">Suporte Técnico N2 <span>·</span> Desenvolvimento de Sistemas</p>
+        <p class="lead">
+          Trabalho nas duas frentes da TI: <strong>resolvo o problema de quem está na ponta</strong>
+          e construo software a partir do que aprendo com ele. Quem entende o usuário
+          constrói soluções melhores — é essa combinação que levo para cada atendimento e cada projeto.
+        </p>
+        <div class="cta">
+          <a class="btn btn-primary" href="https://github.com/jotagerochaa" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
+            GitHub
+          </a>
+          <a class="btn btn-ghost" href="https://www.linkedin.com/in/joaogabriel-darocha/" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.36-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29ZM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.72v20.55C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.72C24 .77 23.2 0 22.22 0Z"/></svg>
+            LinkedIn
+          </a>
         </div>
-    </section>
+      </div>
 
-    <!-- SEÇÃO SOBRE -->
-    <section class="sobre" id="sobre">
-        <div class="sobre-content">
-            <h2 class="heading">Sobre <span>Mim</span></h2>
-            <h3>Construindo experiências digitais modernas</h3>
-            <p>Sou um desenvolvedor focado em criar interfaces limpas, rápidas e acessíveis. Transformo layouts e ideias
-                em códigos eficientes usando as melhores práticas de desenvolvimento do mercado.</p>
-
-            <div class="skills">
-                <span class="skill-badge">HTML5</span>
-                <span class="skill-badge">CSS3</span>
-                <span class="skill-badge">JavaScript</span>
-                <span class="skill-badge">Reac/ React Native</span>
-                <span class="skill-badge">Git</span>
-                <span class="skill-badge">GoLang</span>
-                <span class="skill-badge">Python</span>
-            </div>
+      <aside class="hero-card" aria-label="Resumo profissional">
+        <h2>Resumo</h2>
+        <div class="fact">
+          <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg></span>
+          <div><b>Marechal Cândido Rondon · PR</b><span>Profissional de TI na região oeste do Paraná</span></div>
         </div>
-    </section>
-
-    <!-- SEÇÃO PROJETOS -->
-    <section class="projetos" id="projetos">
-        <h2 class="heading">Meus <span>Projetos</span></h2>
-
-        <div class="projetos-container">
-            <!-- Projeto 1 -->
-            <div class="projeto-box">
-                <div class="projeto-layer">
-                    <div class="info-top">
-                        <h4>TI DIGITAL</h4>
-                        <p>Uma plataforma completa de acessos a aplicativos internos do Colegio Martin Luther.</p>
-                    </div>
-                    <!-- Alterado: Substituída a bola pelo botão "Veja o projeto" -->
-                    <a href="https://github.com/jotagerochaa/TI-DIGITAL" class="btn-projeto" target="_blank"
-                        rel="noopener" aria-label="Ver projeto TI DIGITAL"> <i class="fas fa-external-link-alt"></i></a>
-                </div>
-            </div>
-
-            <!-- Projeto 2 -->
-            <div class="projeto-box">
-                <div class="projeto-layer">
-                    <div class="info-top">
-                        <h4>Meu Portifólio</h4>
-                        <p>Interface curricular.</p>
-                    </div>
-                    <!-- Alterado: Substituída a bola pelo botão "Veja o projeto" -->
-                    <a href="https://github.com/jotagerochaa/meublog" class="btn-projeto" target="_blank" rel="noopener"
-                        aria-label="Ver projeto Meu Portifólio"> <i class="fas fa-external-link-alt"></i></a>
-                </div>
-            </div>
+        <div class="fact">
+          <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 13a8 8 0 0 1 16 0"/><path d="M3 16a2 2 0 0 1 2-2h1a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-3Z"/><path d="M21 16a2 2 0 0 0-2-2h-1a2 2 0 0 0-2 2v3a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3Z"/><path d="M20 19v1a3 3 0 0 1-3 3h-3"/></svg></span>
+          <div><b>Suporte técnico N2</b><span>Atendimento a clientes de internet, roteadores, Mikrotik e conexão via rádio</span></div>
         </div>
-    </section>
-
-    <!-- SEÇÃO CONTATO -->
-    <section class="contato" id="contato">
-        <h2 class="heading">Entre em <span>Contato</span></h2>
-        <form
-  action="https://formspree.io/f/mrendqbw"
-  method="POST"
->
-  <label>
-    Your email:
-    <input type="email" name="email">
-  </label>
-  <label>
-    Your message:
-    <textarea name="message"></textarea>
-  </label>
-  <!-- your other form fields go here -->
-  <button type="submit">Send</button>
-</form>
-    </section>
-
-    <!-- RODAPÉ -->
-    <footer class="footer">
-        <div class="footer-text">
-            <p>&copy; 2026 João Gabriel. Todos os direitos reservados.</p>
+        <div class="fact">
+          <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 18 6-6-6-6"/><path d="m8 6-6 6 6 6"/></svg></span>
+          <div><b>Desenvolvimento de sistemas</b><span>Técnico concluído em 2026 · JavaScript, Python e Go</span></div>
         </div>
-        <div class="footer-iconTop">
-            <a href="#home" aria-label="Voltar ao topo"><i class="fas fa-arrow-up"></i></a>
+        <div class="frentes">
+          <div class="frente">
+            <span class="tag">Frente 01</span>
+            <b>Suporte</b>
+            <span>Diagnóstico, redes e atendimento direto ao cliente.</span>
+          </div>
+          <div class="frente dev">
+            <span class="tag">Frente 02</span>
+            <b>Desenvolvimento</b>
+            <span>Software pensado a partir do problema real do usuário.</span>
+          </div>
         </div>
-    </footer>
-  
+      </aside>
+    </div>
+  </div>
+
+  <!-- SOBRE -->
+  <section id="sobre">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <p class="kicker">Sobre</p>
+        <h2>Suporte e desenvolvimento, na mesma pessoa</h2>
+      </div>
+      <div class="about-grid">
+        <div class="reveal">
+          <p>
+            Sou o <strong>João Gabriel dos Santos da Rocha</strong>, profissional de TI em
+            Marechal Cândido Rondon-PR. Minha trajetória passou por hardware, atendimento ao
+            público e help desk — e foi no meio desse caminho que o desenvolvimento entrou na minha rotina.
+          </p>
+          <p>
+            Hoje atuo com <strong>suporte técnico N2</strong>, atendendo clientes de internet por
+            WhatsApp e ligação. Configuro roteadores, trabalho com <strong>Mikrotik</strong> e
+            <strong>conexão via rádio</strong>, uso os sistemas internos e o sistema de contratos
+            e estou em contato constante com os técnicos de campo.
+          </p>
+          <p>
+            Essa vivência na ponta é o que levo para o desenvolvimento: antes de escrever código,
+            eu já ouvi o problema de quem vai usar a solução.
+          </p>
+        </div>
+        <ul class="day-list reveal" aria-label="O que faço no dia a dia">
+          <li>
+            <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5Z"/></svg></span>
+            <div><b>Atendimento ao cliente</b><span>Suporte por WhatsApp e ligação, do diagnóstico à resolução.</span></div>
+          </li>
+          <li>
+            <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.55a11 11 0 0 1 14.08 0"/><path d="M1.42 9a16 16 0 0 1 21.16 0"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><circle cx="12" cy="20" r="1" fill="currentColor"/></svg></span>
+            <div><b>Redes e conexão via rádio</b><span>Configuração de roteadores e trabalho com Mikrotik.</span></div>
+          </li>
+          <li>
+            <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8"/><path d="M12 17v4"/></svg></span>
+            <div><b>Sistemas internos</b><span>Uso dos sistemas internos e do sistema de contratos no atendimento.</span></div>
+          </li>
+          <li>
+            <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span>
+            <div><b>Técnicos de campo</b><span>Contato direto com a equipe de campo para fechar cada atendimento.</span></div>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- TRAJETÓRIA -->
+  <section id="trajetoria">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <p class="kicker">Trajetória</p>
+        <h2>Do hardware ao código</h2>
+        <p>Cada etapa somou uma camada: equipamentos, pessoas, suporte presencial e, por fim, desenvolvimento.</p>
+      </div>
+      <ol class="timeline">
+        <li class="now reveal">
+          <span class="node" aria-hidden="true"></span>
+          <p class="when">desde mar/2026</p>
+          <h3>Suporte técnico N2<span class="badge-now">Atual</span></h3>
+          <p class="desc">
+            Atendimento a clientes de internet por WhatsApp e ligação, configuração de roteadores,
+            Mikrotik e conexão via rádio, com uso de sistemas internos e do sistema de contratos,
+            em contato com técnicos de campo.
+          </p>
+        </li>
+        <li class="reveal">
+          <span class="node" aria-hidden="true"></span>
+          <p class="when">ago/2025 — fev/2026</p>
+          <h3>Auxiliar de TI</h3>
+          <p class="where">Colégio Martin Luther</p>
+          <p class="desc">
+            Help desk e suporte técnico presencial aos funcionários da instituição.
+            Foi também meu primeiro contato com desenvolvimento web, trabalhando com JavaScript —
+            experiência que depois virou o projeto TI-DIGITAL.
+          </p>
+        </li>
+        <li class="reveal">
+          <span class="node" aria-hidden="true"></span>
+          <p class="when">ago/2024 — jul/2025</p>
+          <h3>Estágio administrativo</h3>
+          <p class="where">Prefeitura de Marechal Cândido Rondon</p>
+          <p class="desc">
+            Atendimento ao público e apoio às rotinas administrativas do setor —
+            onde aprendi a lidar com pessoas e demandas de todos os tipos.
+          </p>
+        </li>
+        <li class="reveal">
+          <span class="node" aria-hidden="true"></span>
+          <p class="when">out/2022 — fev/2024</p>
+          <h3>Suporte técnico em hardware</h3>
+          <p class="where">Cooperativa Agroindustrial LAR</p>
+          <p class="desc">
+            Minha primeira experiência profissional: suporte técnico em hardware para toda a
+            filial de Marechal Cândido Rondon, atendendo às demandas de equipamentos da unidade.
+          </p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- FORMAÇÃO -->
+  <section id="formacao">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <p class="kicker">Formação</p>
+        <h2>Base técnica e próximo passo</h2>
+      </div>
+      <div class="edu-grid">
+        <article class="edu reveal">
+          <p class="status">Concluído em 2026</p>
+          <h3>Técnico em Desenvolvimento de Sistemas</h3>
+          <p>Curso técnico concluído em 2026.</p>
+        </article>
+        <article class="edu next reveal">
+          <p class="status">Início em 2027</p>
+          <h3>Ciência de Dados e IA</h3>
+          <p>Faculdade Donaduzzi, com início em 2027 — o próximo passo depois do suporte e do desenvolvimento.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- TECNOLOGIAS -->
+  <section id="tecnologias">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <p class="kicker">Tecnologias</p>
+        <h2>O que uso no trabalho e nos projetos</h2>
+      </div>
+      <div class="tech-grid">
+        <div class="tech-group dev reveal">
+          <h3>
+            <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 18 6-6-6-6"/><path d="m8 6-6 6 6 6"/></svg></span>
+            Desenvolvimento
+          </h3>
+          <p>Linguagens e ferramentas dos projetos e dos estudos.</p>
+          <ul class="chips">
+            <li>JavaScript</li>
+            <li>Python</li>
+            <li>Go</li>
+            <li>GitHub</li>
+          </ul>
+        </div>
+        <div class="tech-group reveal">
+          <h3>
+            <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="8" rx="2"/><rect x="2" y="14" width="20" height="8" rx="2"/><path d="M6 6h.01"/><path d="M6 18h.01"/></svg></span>
+            Infraestrutura e suporte
+          </h3>
+          <p>O dia a dia do suporte técnico e das redes.</p>
+          <ul class="chips">
+            <li>Mikrotik</li>
+            <li>Redes de computadores</li>
+            <li>Help desk</li>
+            <li>Hardware</li>
+            <li>Manutenção de computadores</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJETOS -->
+  <section id="projetos">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <p class="kicker">Projetos</p>
+        <h2>Trabalho publicado no GitHub</h2>
+      </div>
+      <div class="proj-grid">
+        <article class="proj reveal">
+          <div class="top">
+            <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 10 12 5 2 10l10 5 10-5Z"/><path d="M6 12.5V16c0 1.66 2.69 3 6 3s6-1.34 6-3v-3.5"/><path d="M22 10v6"/></svg></span>
+            <span class="kind">Projeto<br>educacional</span>
+          </div>
+          <h3>TI-DIGITAL</h3>
+          <p>
+            Sistema de acessos internos e plataformas educacionais do Colégio Martin Luther,
+            criado a partir da minha atuação como Auxiliar de TI na instituição.
+          </p>
+          <a class="repo" href="https://github.com/jotagerochaa/TI-DIGITAL" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
+            Ver no GitHub
+          </a>
+        </article>
+
+        <article class="proj reveal">
+          <div class="top">
+            <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.58-6 8-6s8 2 8 6"/></svg></span>
+            <span class="kind">Site<br>pessoal</span>
+          </div>
+          <h3>Este portfólio</h3>
+          <p>
+            A página que você está vendo: apresentação, trajetória, formação e projetos,
+            reunindo as duas frentes da minha atuação em TI.
+          </p>
+          <a class="repo" href="https://github.com/jotagerochaa/meublog" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
+            Ver no GitHub
+          </a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTATO -->
+  <section id="contato">
+    <div class="wrap">
+      <div class="contact reveal">
+        <h2>Vamos conversar?</h2>
+        <p>
+          Aberto a conexões e trocas com quem trabalha com suporte, desenvolvimento e dados.
+          Me encontre no LinkedIn ou veja meu código no GitHub.
+        </p>
+        <div class="cta">
+          <a class="btn btn-primary" href="https://www.linkedin.com/in/joaogabriel-darocha/" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.36-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29ZM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.72v20.55C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.72C24 .77 23.2 0 22.22 0Z"/></svg>
+            LinkedIn
+          </a>
+          <a class="btn btn-ghost" href="https://github.com/jotagerochaa" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
+            GitHub
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <p>© 2026 João Gabriel · Marechal Cândido Rondon-PR</p>
+    <div class="social">
+      <a href="https://github.com/jotagerochaa" target="_blank" rel="noopener" aria-label="GitHub de João Gabriel">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
+      </a>
+      <a href="https://www.linkedin.com/in/joaogabriel-darocha/" target="_blank" rel="noopener" aria-label="LinkedIn de João Gabriel">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.36-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29ZM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.72v20.55C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.72C24 .77 23.2 0 22.22 0Z"/></svg>
+      </a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  (function () {
+    var items = document.querySelectorAll(".reveal");
+    if (!("IntersectionObserver" in window) ||
+        window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      items.forEach(function (el) { el.classList.add("in"); });
+      return;
+    }
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("in");
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: "0px 0px -40px 0px" });
+    items.forEach(function (el) { io.observe(el); });
+  })();
+</script>
 </body>
-
 </html>
